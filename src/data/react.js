@@ -37,15 +37,17 @@ export const react = {
 <li><strong>Efficient Rendering:</strong> Reconciliation helps React update the UI when data changes.</li>
 </ol>`,
         },
+
         {
           id: "react-library-vs-framework",
           q: "Is React a library or a framework? What is the difference?",
-          a: `<p>React is a JavaScript library, not a framework, because it primarily focuses on building user interfaces.</p>
-<ul>
-<li><strong>Library:</strong> Provides specific functionality that developers can use as needed.</li>
-<li><strong>Framework:</strong> Provides a broader structure and conventions for building applications.</li>
-</ul>`,
+          a: `<p>React is a JavaScript library used to build user interfaces (UI). It helps us create reusable components and manage UI updates, but it does not provide a complete structure for building an application.</p>
+  <ul>
+    <li><strong>Framework:</strong> A framework is a pre-defined structure that provides tools, rules, and guidelines to build an application. It controls the overall flow of the application, and developers write their code according to its structure.</li>
+    <li><strong>Library:</strong> A library is a collection of pre-written, reusable code that developers can use to perform specific tasks without writing everything from scratch.</li>
+  </ul>`,
         },
+
         {
           id: "react-problems",
           q: "What problems does React solve in frontend development?",
@@ -85,22 +87,31 @@ export const react = {
           q: "Can browsers understand JSX directly?",
           a: `<p>No, browsers cannot understand JSX directly because it is not valid standard JavaScript syntax. JSX must first be transformed into regular JavaScript by tools like Babel, and then the browser can execute it.</p>`,
         },
-        {
-          id: "react-jsx-compiled",
-          q: "What happens internally when JSX is compiled?",
-          a: `<p>When we write JSX, tools like Babel convert it into regular JavaScript that the browser can understand. React then uses that code to figure out what the UI should look like and updates the DOM when needed.</p>`,
-        },
+        
         {
           id: "react-vs-reactdom",
           q: "What is the difference between React and ReactDOM?",
           a: `<p>React is the library used to build UI components and manage their state and logic. ReactDOM connects React to the browser DOM and renders those components on a web page.</p>`,
         },
-        {
-          id: "react-createroot",
-          q: "What is the purpose of createRoot()?",
-          a: `<p><code>createRoot()</code> is a function provided by <code>react-dom/client</code> that creates a root for rendering React components into a DOM element.</p>
-<p><strong>Example:</strong> <code>createRoot(document.getElementById('root')).render(&lt;App /&gt;)</code> initializes the React application inside the HTML element with the ID <code>root</code>.</p>`,
-        },
+       
+{
+  id: "react-createroot",
+  q: "What is the purpose of createRoot()?",
+  a: `<p><code>createRoot()</code> is used to create a root for a React application and tell React where to render the components in the DOM.</p>
+  <p><strong>Example:</strong></p>
+  <pre><code>import { createRoot } from 'react-dom/client';
+
+const root = createRoot(document.getElementById('root'));
+
+root.render(&lt;App /&gt;);</code></pre>
+  <p><strong>Important points:</strong></p>
+  <ul>
+    <li>It creates a root connected to a DOM element.</li>
+    <li>It allows us to render React components inside that element.</li>
+    <li>It replaces the older <code>ReactDOM.render()</code> approach.</li>
+  </ul>`,
+},
+
         {
           id: "react-vs-javascript",
           q: "What is the difference between React and JavaScript?",
@@ -177,14 +188,10 @@ export const react = {
           id: "react-fragment",
           q: "What is a React Fragment, and when should you use it?",
           a: `<p>A React Fragment lets us group multiple JSX elements without adding an extra DOM element to the page. We use it when a component needs to return multiple elements but we don't want an unnecessary wrapper like a <code>&lt;div&gt;</code>.</p>
+          <p>A Fragment (<code>&lt;&gt;...&lt;/&gt;</code>) groups multiple elements without adding an extra DOM node, while a <code>&lt;div&gt;</code> creates an actual DOM element.</p>
 <p><strong>Example:</strong> <code>&lt;&gt; &lt;h1&gt;Hello&lt;/h1&gt;&lt;p&gt;Welcome&lt;/p&gt; &lt;/&gt;</code></p>`,
         },
-        {
-          id: "react-fragment-vs-div",
-          q: "What is the difference between <>...</> and a <div>?",
-          a: `<p>A Fragment (<code>&lt;&gt;...&lt;/&gt;</code>) groups multiple elements without adding an extra DOM node, while a <code>&lt;div&gt;</code> creates an actual DOM element.</p>
-<p>Use a Fragment when you only need to group elements; use a <code>&lt;div&gt;</code> when you need a wrapper for styling, layout, or other attributes.</p>`,
-        },
+        
         {
           id: "react-jsx-expressions",
           q: "How do you embed JavaScript expressions inside JSX?",
@@ -198,14 +205,14 @@ export const react = {
 <p>In JSX, we use <code>className</code> instead of <code>class</code>, <code>htmlFor</code> instead of <code>for</code>, and curly braces <code>{}</code> to embed JavaScript expressions. JSX is transformed into JavaScript before execution.</p>`,
         },
         {
-          id: "react-classname",
-          q: "Why do we use className instead of class in JSX?",
-          a: `<p>We use <code>className</code> instead of <code>class</code> because <code>class</code> is a reserved keyword in JavaScript. JSX uses JavaScript-compatible attribute names, and React maps <code>className</code> to the HTML <code>class</code> attribute when rendering the DOM.</p>`,
-        },
-        {
-          id: "react-htmlfor",
-          q: "Why is htmlFor used instead of for?",
-          a: `<p>We use <code>htmlFor</code> instead of <code>for</code> in JSX because <code>for</code> is a reserved keyword in JavaScript. React uses <code>htmlFor</code> to associate a <code>&lt;label&gt;</code> with a form element, and it renders as the HTML <code>for</code> attribute.</p>`,
+          id: "why-classname-and-htmlfor-in-jsx",
+          q: "Why do we use className instead of class and htmlFor instead of for in JSX?",
+          a: `<p>In JSX, we use <code>className</code> instead of <code>class</code> and <code>htmlFor</code> instead of <code>for</code> because JSX uses JavaScript syntax, where these names can conflict with JavaScript keywords.</p>
+          <ul>
+            <li><strong>className:</strong> Used to define CSS classes for React elements.</li>
+            <li><strong>htmlFor:</strong> Used to associate a label with an input element.</li>
+          </ul>
+          <p>These names help JSX maintain compatibility with JavaScript syntax.</p>`,
         },
         {
           id: "react-conditional-render",
@@ -242,11 +249,28 @@ export const react = {
           q: "Why should keys be unique among sibling elements?",
           a: `<p>Keys help React identify each item among its siblings during rendering. Duplicate keys can confuse React's reconciliation process and cause incorrect updates.</p>`,
         },
-        {
-          id: "react-element-vs-component",
-          q: "What is the difference between a React element and a React component?",
-          a: `<p>A component is a function or class that defines UI, while an element is a description of what should appear on the screen. For example, <code>Button</code> is a component, and <code>&lt;Button /&gt;</code> creates a React element.</p>`,
-        },
+       
+{
+  id: "react-element-vs-component",
+  q: "What is the difference between a React element and a React component?",
+  a: `<p><strong>React Component:</strong> A component is a reusable function or class that defines how a part of the UI should look and behave.</p>
+
+  <p><strong>React Element:</strong> An element is a plain JavaScript object that describes what should be rendered on the screen.</p>
+
+  <p><strong>Example:</strong></p>
+  <pre><code>function Welcome() {
+  return &lt;h1&gt;Hello World&lt;/h1&gt;;
+}
+
+const element = &lt;Welcome /&gt;;</code></pre>
+
+  <p><strong>Here:</strong></p>
+  <ul>
+    <li><code>Welcome</code> is a <strong>React Component</strong>.</li>
+    <li><code>&lt;Welcome /&gt;</code> is a <strong>React Element</strong>.</li>
+  </ul>`,
+},
+
         {
           id: "react-pure-component",
           q: "What does it mean for a component to be pure?",
@@ -345,22 +369,33 @@ export const react = {
           a: `<p>Direct mutation can prevent React from detecting changes correctly and can cause unexpected behavior. Instead, create a new object or array and update state using its setter function.</p>`,
         },
         {
-          id: "react-update-object-state",
-          q: "How do you update an object stored in state?",
-          a: `<p>Use the spread operator to create a new object while preserving existing properties.</p>
-<p><strong>Example:</strong> <code>setUser({ ...user, name: "Nitin" })</code></p>`,
+          id: "update-object-and-array-in-react-state",
+          q: "How do you update an object or an array stored in React state?",
+          a: `<p>In React, we should not directly modify objects or arrays stored in state. Instead, we should create a new object or array using the <strong>spread operator</strong> or methods like <code>map()</code> and <code>filter()</code>.</p>
+          <p><strong>1. Updating an object:</strong></p>
+          <p>Use the spread operator to create a new object while preserving existing properties.</p>
+          <pre><code>setUser({ ...user, name: "Nitin" });</code></pre>
+          <p><strong>2. Updating an array:</strong></p>
+          <p>Use methods that return a new array, such as <code>map()</code>, <code>filter()</code>, or the spread operator.</p>
+          <pre><code>setItems([...items, newItem]);</code></pre>`,
         },
-        {
-          id: "react-update-array-state",
-          q: "How do you update an array stored in state?",
-          a: `<p>Use methods that return a new array, such as <code>map()</code>, <code>filter()</code>, or the spread operator, instead of mutating the existing array.</p>
-<p><strong>Example:</strong> <code>setItems([...items, newItem])</code></p>`,
-        },
-        {
-          id: "react-setstate-vs-usestate",
-          q: "What is the difference between setState in class components and state setters in function components?",
-          a: `<p>In class components, <code>setState()</code> merges the updated object with the existing state. In function components, the setter from <code>useState</code> replaces the entire state value, so objects must be merged manually when updating them.</p>`,
-        },
+       
+{
+  id: "react-setstate-vs-usestate",
+  q: "What is the difference between setState in class components and state setters in function components?",
+  a: `<p><strong>In class components:</strong> We use <code>this.setState()</code> to update the state. It performs a shallow merge of the new state with the existing state.</p>
+
+  <p><strong>In function components:</strong> We use the state setter returned by <code>useState()</code>. It replaces the previous state value instead of merging it automatically.</p>
+
+  <p><strong>Example:</strong></p>
+  <pre><code>// Class Component
+this.setState({ name: 'Nitin' });
+
+// Function Component
+const [name, setName] = useState('');
+setName('Nitin');</code></pre>`,
+},
+
         {
           id: "react-state-snapshot",
           q: "Why might a state variable not immediately reflect its updated value after calling a setter?",
@@ -394,11 +429,29 @@ export const react = {
           a: `<p>We use an arrow function to pass arguments when the event occurs.</p>
 <p><strong>Example:</strong> <code>onClick={() =&gt; handleClick(id)}</code></p>`,
         },
-        {
-          id: "react-synthetic-event",
-          q: "What is a SyntheticEvent in React?",
-          a: `<p>A SyntheticEvent is React's event wrapper that provides a consistent interface for handling events across browsers. It exposes properties and methods similar to native browser events.</p>`,
-        },
+       
+{
+  id: "react-synthetic-event",
+  q: "What is a SyntheticEvent in React?",
+  a: `<p><strong>SyntheticEvent:</strong> A SyntheticEvent is a React wrapper around the browser's native event. It provides a consistent interface for handling events across different browsers, with properties and methods similar to the native browser event.</p>
+
+  <p><strong>Example:</strong></p>
+  <pre><code>function handleClick(event) {
+  console.log(event.target);
+}
+
+function App() {
+  return &lt;button onClick={handleClick}&gt;Click Me&lt;/button&gt;;
+}</code></pre>
+
+  <p><strong>Here:</strong></p>
+  <ul>
+    <li><code>event</code> is the SyntheticEvent object provided by React.</li>
+    <li><code>event.target</code> refers to the DOM element that triggered the event.</li>
+    <li>React provides a consistent event-handling interface across browsers.</li>
+  </ul>`,
+},
+
         {
           id: "react-event-propagation",
           q: "What is event propagation?",
@@ -455,12 +508,7 @@ export const react = {
           a: `<p>We give each input a <code>name</code> attribute and use one handler to update the corresponding field in state.</p>
 <p><strong>Example:</strong> <code>setForm(prev =&gt; ({ ...prev, [e.target.name]: e.target.value }))</code></p>`,
         },
-        {
-          id: "react-loading-indicator",
-          q: "How do you conditionally display a loading indicator?",
-          a: `<p>We maintain a loading state and render the indicator only when it is true.</p>
-<p><strong>Example:</strong> <code>{isLoading &amp;&amp; &lt;p&gt;Loading...&lt;/p&gt;}</code></p>`,
-        },
+        
         {
           id: "react-null-vs-empty",
           q: "What is the difference between rendering null and rendering an empty element?",
@@ -472,16 +520,71 @@ export const react = {
           a: `<p>We store the error in state when the request fails and conditionally render the message.</p>
 <p><strong>Example:</strong> <code>{error &amp;&amp; &lt;p&gt;{error}&lt;/p&gt;}</code></p>`,
         },
+       
+
         {
-          id: "react-searchable-list",
-          q: "How would you implement a searchable list with a controlled input?",
-          a: `<p>I would store the search text in state and filter the list based on that value. Whenever the user types, React updates the state and displays the matching items.</p>`,
+          id: "react-usetransition",
+          q: "What is useTransition in React?",
+          a: `<p><code>useTransition</code> is a React hook that allows us to mark certain state updates as non-urgent (low priority), so that urgent updates like typing and clicking remain responsive.</p>
+        
+          <p><strong>It returns two things:</strong></p>
+          <ul>
+            <li><code>isPending</code>: Tells us whether the transition is still in progress.</li>
+            <li><code>startTransition</code>: A function used to mark a state update as non-urgent.</li>
+          </ul>
+        
+          <p><strong>Example:</strong></p>
+          <pre><code>import { useState, useTransition } from 'react';
+        
+        function App() {
+          const [count, setCount] = useState(0);
+          const [isPending, startTransition] = useTransition();
+        
+          const handleClick = () =&gt; {
+            startTransition(() =&gt; {
+              setCount(count + 1);
+            });
+          };
+        
+          return (
+            &lt;&gt;
+              &lt;button onClick={handleClick}&gt;Increase&lt;/button&gt;
+              &lt;h3&gt;{count}&lt;/h3&gt;
+              {isPending &amp;&amp; &lt;p&gt;Updating...&lt;/p&gt;}
+            &lt;/&gt;
+          );
+        }</code></pre>`,
         },
-        {
-          id: "react-form-rerenders",
-          q: "How would you prevent unnecessary form re-renders when building a large form?",
-          a: `<p>I would keep state as local as possible, split the form into smaller components, and use memoization only where profiling shows it helps. Libraries like React Hook Form can also reduce unnecessary re-renders.</p>`,
-        },
+        
+
+       
+{
+  id: "react-usedeferredvalue",
+  q: "What is useDeferredValue in React?",
+  a: `<p><code>useDeferredValue</code> is a React hook that allows us to defer updating a value until more urgent updates are completed. It helps keep the UI responsive, especially when rendering expensive components or large lists.</p>
+
+  <p><strong>Example:</strong> In a search input, it allows the input to update immediately while the search results update later.</p>
+
+  <pre><code>import { useState, useDeferredValue } from 'react';
+
+function App() {
+  const [search, setSearch] = useState('');
+
+  const deferredSearch = useDeferredValue(search);
+
+  return (
+    &lt;&gt;
+      &lt;input
+        value={search}
+        onChange={(e) =&gt; setSearch(e.target.value)}
+      /&gt;
+
+      &lt;h3&gt;Search: {deferredSearch}&lt;/h3&gt;
+    &lt;/&gt;
+  );
+}</code></pre>`,
+},
+
         {
           id: "react-hooks",
           q: "What are React Hooks, and why were they introduced?",
@@ -556,13 +659,31 @@ export const react = {
 <pre><code>setCount(prev =&gt; prev + 1);</code></pre>
 <p>The functional updater is especially useful when the next state depends on the previous state.</p>`,
         },
-        {
-          id: "react-infinite-useeffect",
-          q: "What are common causes of infinite loops in useEffect?",
-          a: `<p>An infinite loop commonly occurs when an effect updates state, and that update changes one of the effect's dependencies, causing it to run again.</p>
-<p>Another cause is creating a new object or function dependency on every render.</p>
-<p>I fix this by reviewing dependencies, removing unnecessary effects, and moving objects or functions inside the effect when appropriate.</p>`,
-        },
+        
+{
+  id: "react-infinite-useeffect",
+  q: "What are common causes of infinite loops in useEffect?",
+  a: `<p><strong>Infinite loops in <code>useEffect</code></strong> happen when an effect updates a state, and that state update causes the effect to run again repeatedly.</p>
+
+  <p><strong>Common causes:</strong></p>
+  <ol>
+    <li><strong>Missing dependency array:</strong> The effect runs after every render.</li>
+    <li><strong>Updating a dependency inside useEffect:</strong> The effect updates a state that is also present in its dependency array.</li>
+    <li><strong>Incorrect dependencies:</strong> Including values that change on every render, such as newly created objects or functions.</li>
+  </ol>
+
+  <p><strong>Example:</strong></p>
+  <pre><code>const [count, setCount] = useState(0);
+
+useEffect(() =&gt; {
+  setCount(count + 1);
+}, [count]);</code></pre>
+
+  <p>In this example, <code>useEffect</code> updates <code>count</code>, which is also in its dependency array. Every update triggers the effect again, creating an infinite loop.</p>
+
+  <p><strong>How to prevent it:</strong> Review dependencies, remove unnecessary effects, and move objects or functions inside the effect when appropriate.</p>`,
+},
+
         {
           id: "react-strict-mode-double-effect",
           q: "Why can an effect run twice during development with Strict Mode enabled?",
@@ -619,27 +740,131 @@ return (
           a: `<p><code>useMemo</code> caches a calculated value, whereas <code>useCallback</code> caches a function reference.</p>
 <p>For example, I would use <code>useMemo</code> to cache filtered results and <code>useCallback</code> to maintain a stable event-handler reference passed to a memoized child.</p>`,
         },
-        {
-          id: "react-usereducer",
-          q: "What is useReducer, and when is it preferable to useState?",
-          a: `<p><code>useReducer</code> manages state through a reducer function that receives the current state and an action, then returns the next state.</p>
-<p>It is preferable when state transitions are complex or multiple related values change through different actions, such as form submission, validation, and reset operations.</p>
-<p>For simple values such as a Boolean toggle, <code>useState</code> is usually sufficient.</p>`,
-        },
-        {
-          id: "react-usecontext",
-          q: "What is useContext, and how does it work?",
-          a: `<p><code>useContext</code> reads a value from the nearest matching Context provider above the component in the React tree.</p>
-<p>It helps share data such as themes, authentication information, and language settings without passing props through every intermediate component.</p>
-<p>When the provider's value changes, components consuming that context are generally updated.</p>`,
-        },
-        {
-          id: "react-custom-hook",
-          q: "What is a custom Hook, and why would you create one?",
-          a: `<p>A custom Hook is a JavaScript function whose name starts with <code>use</code> and that can use React Hooks to share stateful logic between components.</p>
-<p>For example, a <code>useFetch()</code> Hook can encapsulate API request logic so multiple components can reuse it instead of duplicating the same code.</p>
-<p>Custom Hooks share logic, but each call normally maintains its own independent Hook state.</p>`,
-        },
+       
+{
+  id: "react-usereducer",
+  q: "What is useReducer in React and how does it work?",
+  a: `<p><code>useReducer</code> is a React hook used to manage complex state logic. It works with a reducer function that takes the current state and an action, then returns the updated state.</p>
+
+  <p>It is an alternative to <code>useState</code>, especially when state updates involve multiple actions or complex logic.</p>
+
+  <p><strong>Example:</strong></p>
+  <pre><code>import { useReducer } from 'react';
+
+function reducer(state, action) {
+  switch (action.type) {
+    case 'increment':
+      return { count: state.count + 1 };
+    case 'decrement':
+      return { count: state.count - 1 };
+    default:
+      return state;
+  }
+}
+
+function App() {
+  const [state, dispatch] = useReducer(reducer, { count: 0 });
+
+  return (
+    &lt;&gt;
+      &lt;h2&gt;{state.count}&lt;/h2&gt;
+      &lt;button onClick={() =&gt; dispatch({ type: 'increment' })}&gt;+&lt;/button&gt;
+      &lt;button onClick={() =&gt; dispatch({ type: 'decrement' })}&gt;-&lt;/button&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+
+  <p><strong>How does it work?</strong></p>
+  <ol>
+    <li><code>useReducer</code> initializes the state.</li>
+    <li><code>dispatch()</code> sends an action.</li>
+    <li>The reducer receives the current state and action.</li>
+    <li>The reducer returns the updated state.</li>
+  </ol>`,
+},
+
+       
+{
+  id: "react-usecontext",
+  q: "What is useContext in React and how does it work?",
+  a: `<p><code>useContext</code> is a React hook used to share data between components without passing props manually through every level of the component tree. It helps avoid prop drilling.</p>
+
+  <p><strong>Example:</strong></p>
+  <pre><code>import { createContext, useContext } from 'react';
+
+const UserContext = createContext();
+
+function App() {
+  return (
+    &lt;UserContext.Provider value="Nitin"&gt;
+      &lt;Profile /&gt;
+    &lt;/UserContext.Provider&gt;
+  );
+}
+
+function Profile() {
+  const user = useContext(UserContext);
+
+  return &lt;h2&gt;Hello, {user}&lt;/h2&gt;;
+}</code></pre>
+
+  <p><strong>How does it work?</strong></p>
+  <ol>
+    <li><code>createContext()</code> creates a context.</li>
+    <li><code>Provider</code> makes the data available to child components.</li>
+    <li><code>useContext()</code> allows components to access that data directly.</li>
+    <li>When the context value changes, components consuming it are updated.</li>
+  </ol>`,
+},
+
+        
+{
+  id: "react-custom-hook",
+  q: "What is a custom hook in React? Create a basic custom hook with an example.",
+  a: `<p>A custom hook is a reusable JavaScript function that allows us to extract and share stateful logic between React components. Its name must start with <code>use</code>, and it can use other React hooks like <code>useState</code> and <code>useEffect</code>.</p>
+
+  <p><strong>Example: Custom Hook – useToggle()</strong></p>
+
+  <p><strong>1. Create the custom hook:</strong></p>
+  <pre><code>import { useState } from 'react';
+
+function useToggle() {
+  const [isOn, setIsOn] = useState(false);
+
+  const toggle = () =&gt; {
+    setIsOn(prev =&gt; !prev);
+  };
+
+  return [isOn, toggle];
+}</code></pre>
+
+  <p><strong>2. Use the custom hook in a component:</strong></p>
+  <pre><code>function App() {
+  const [isOn, toggle] = useToggle();
+
+  return (
+    &lt;&gt;
+      &lt;h2&gt;{isOn ? 'ON' : 'OFF'}&lt;/h2&gt;
+
+      &lt;button onClick={toggle}&gt;
+        Toggle
+      &lt;/button&gt;
+    &lt;/&gt;
+  );
+}
+
+export default App;</code></pre>
+
+  <p><strong>How does it work?</strong></p>
+  <ol>
+    <li><code>useToggle()</code> is our custom hook.</li>
+    <li>It uses <code>useState()</code> internally to manage the ON/OFF state.</li>
+    <li><code>toggle()</code> changes the state from <code>true</code> to <code>false</code> or vice versa.</li>
+    <li>The <code>App</code> component calls <code>useToggle()</code> and gets the state and toggle function.</li>
+    <li>Whenever the state changes, React re-renders the component.</li>
+  </ol>`,
+},
+
         {
           id: "react-custom-hook-state",
           q: "Can a custom Hook share state between multiple components automatically?",
@@ -767,7 +992,7 @@ return (
         {
           id: "react-key-reconciliation",
           q: "What is the purpose of React's key during reconciliation?",
-          a: `<p>A key helps React identify which list item corresponds to which element between renders.</p>
+          a: `<p>Keys help React uniquely identify elements in a list during reconciliation. They allow React to track which items are added, removed, or updated, making UI updates more efficient.</p>
 <p>Stable, unique keys let React preserve the correct component instances and state when items are inserted, deleted, or reordered. Array indexes can cause bugs when list items change position.</p>
 <pre><code>{users.map(user =&gt; (
   &lt;UserCard key={user.id} user={user} /&gt;
@@ -794,16 +1019,27 @@ return (
         {
           id: "react-concurrent",
           q: "What is concurrent rendering in React?",
-          a: `<p>Concurrent rendering allows React to work on rendering updates without requiring every rendering task to finish in one uninterrupted block.</p>
-<p>React can prioritize urgent updates, pause lower-priority work, and abandon outdated work when necessary. This helps keep interfaces responsive, but it does not mean React executes component rendering simultaneously on multiple JavaScript threads.</p>`,
+          a: `<p>Concurrent Rendering is a feature in React that allows React to interrupt, pause, or restart rendering work to prioritize more important updates and keep the UI responsive.</p>`,
         },
-        {
-          id: "react-sync-vs-interruptible",
-          q: "What is the difference between synchronous rendering and interruptible rendering?",
-          a: `<p>Synchronous rendering performs rendering work without yielding until that work finishes.</p>
-<p>Interruptible rendering allows React to pause lower-priority rendering work so more urgent tasks can be handled first, then resume or restart the rendering later.</p>
-<p>React's concurrent features make interruptible rendering possible for appropriate updates. This does not mean every React update is automatically interruptible.</p>`,
-        },
+       
+{
+  id: "react-sync-vs-interruptible-rendering",
+  q: "What is the difference between synchronous rendering and interruptible rendering in React?",
+  a: `<p><strong>Synchronous Rendering:</strong></p>
+  <p>In synchronous rendering, React performs the rendering work without interruption. Once rendering starts, it continues until the work is completed.</p>
+
+  <p><strong>Interruptible Rendering:</strong></p>
+  <p>In interruptible rendering, React can pause, interrupt, or restart rendering work to prioritize more important updates, keeping the UI responsive.</p>
+
+  <p><strong>Main Difference:</strong></p>
+  <ul>
+    <li><strong>Synchronous:</strong> Rendering work runs continuously until completion.</li>
+    <li><strong>Interruptible:</strong> React can pause less important rendering work and handle urgent updates first.</li>
+  </ul>
+
+  <p><strong>Example:</strong> If a user is typing while a large list is being rendered, interruptible rendering allows React to prioritize the typing interaction.</p>`,
+},
+
         {
           id: "react-strict-mode",
           q: "What is StrictMode, and what does it help identify?",
@@ -923,12 +1159,13 @@ const total = price * quantity;</code></pre>
 }, []);</code></pre>
 <p>This helps avoid wasting resources on requests that are no longer needed.</p>`,
         },
-        {
-          id: "react-abort-controller",
-          q: "What is AbortController, and how can you use it with React?",
-          a: `<p><code>AbortController</code> is a browser API that allows you to cancel operations supporting an <code>AbortSignal</code>, including <code>fetch</code> requests.</p>
-<p>In React, I commonly create one inside an effect and abort it during cleanup. This is useful when a component unmounts or its request dependencies change.</p>`,
-        },
+        
+    {
+        id: "react-immer",
+        q: "What is Immer in React?",
+        a: `<p>Immer is a library that allows us to write code that looks like we are directly modifying the state, but internally it creates a new immutable state without changing the original state.</p>`,
+    },
+
         {
           id: "react-effect-deps-functions",
           q: "How do dependency arrays work when an effect uses functions or objects?",
@@ -954,18 +1191,48 @@ useEffect(() =&gt; {
 <p><code>useEffect</code> generally runs after the browser paints and is preferable when an immediate visual adjustment is unnecessary.</p>
 <p><strong>Example:</strong> Measuring and positioning a tooltip before it becomes visible can prevent a visual jump.</p>`,
         },
-        {
-          id: "react-useimperativehandle",
-          q: "What is useImperativeHandle, and when would you use it with forwardRef?",
-          a: `<p><code>useImperativeHandle</code> lets a component expose specific methods through a ref instead of exposing its entire internal implementation.</p>
-<pre><code>useImperativeHandle(ref, () =&gt; ({
-  focus() {
-    inputRef.current?.focus();
-  }
-}));</code></pre>
-<p>A parent can then call <code>childRef.current.focus()</code>. This is useful for actions such as focusing an input or controlling a custom media component.</p>
-<p>In React 18 and earlier, <code>forwardRef</code> is commonly used to receive refs in function components. React 19 allows <code>ref</code> to be received as a prop, so <code>forwardRef</code> is no longer necessary for that purpose.</p>`,
-        },
+       
+{
+  id: "react-useimperativehandle",
+  q: "What is useImperativeHandle in React?",
+  a: `<p><code>useImperativeHandle</code> is a React hook that allows us to customize what a parent component can access through a ref of a child component.</p>
+
+  <p><strong>In simple words:</strong> It allows a child component to expose specific functions or methods to its parent component instead of exposing the entire DOM element.</p>
+
+  <p><strong>Example:</strong></p>
+  <pre><code>import { useRef, useImperativeHandle, forwardRef } from 'react';
+
+const Child = forwardRef((props, ref) =&gt; {
+  useImperativeHandle(ref, () =&gt; ({
+    showMessage() {
+      alert('Hello from Child!');
+    }
+  }));
+
+  return &lt;h2&gt;Child Component&lt;/h2&gt;;
+});
+
+function App() {
+  const childRef = useRef();
+
+  return (
+    &lt;&gt;
+      &lt;Child ref={childRef} /&gt;
+      &lt;button onClick={() =&gt; childRef.current.showMessage()}&gt;
+        Click Me
+      &lt;/button&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+
+  <p><strong>Important points:</strong></p>
+  <ul>
+    <li>It is used for communication between parent and child through refs.</li>
+    <li>It allows us to expose only specific methods.</li>
+    <li>It is useful when the parent needs to trigger an action inside a child component.</li>
+  </ul>`,
+},
+
         {
           id: "react-usesyncexternalstore",
           q: "What are useSyncExternalStore and its use cases?",
@@ -1066,9 +1333,7 @@ const results = filterItems(items, deferredQuery);</code></pre>
         {
           id: "react-test-custom-hook",
           q: "How would you test a custom Hook that uses state and effects?",
-          a: `<p>I would test the Hook's observable behavior using React Testing Library's <code>renderHook</code>.</p>
-<p>I would verify the initial state, state updates, effect behavior when dependencies change, and cleanup on unmount. For debouncing, I would use fake timers; for API requests, I would mock responses and test loading, success, error, and cancellation scenarios.</p>
-<p>I would use <code>act</code> and asynchronous testing utilities when necessary to ensure updates have completed before assertions.</p>`,
+          a: `<p>I would test a custom Hook using React Testing Library's renderHook() method. I would use act() to trigger state updates and verify the expected behavior. For effects, I would check whether they run correctly and clean up when the component unmounts.</p>`,
         },
         {
           id: "react-context-api",
@@ -1115,13 +1380,21 @@ function Home() {
 <p>For example, I might create separate <code>AuthContext</code>, <code>ThemeContext</code>, and <code>NotificationContext</code> providers rather than putting everything into one large context.</p>
 <p>I can also separate state and dispatch contexts when appropriate, so components that only dispatch actions don't need to consume the changing state value.</p>`,
         },
-        {
-          id: "react-redux",
-          q: "What is Redux, and why is it used?",
-          a: `<p>Redux is a state-management library that stores shared application state in a centralized store and updates it through predictable actions and reducers.</p>
-<p>It is useful when multiple components or screens need shared state, especially when updates are complex and need consistent handling, debugging, or testing.</p>
-<p>Redux Toolkit is the recommended way to write Redux logic today.</p>`,
-        },
+        
+{
+  id: "react-redux",
+  q: "What is Redux in React and why is it used?",
+  a: `<p><strong>Redux:</strong> Redux is a state management library used to manage and share application state in a centralized store. It makes state predictable and allows multiple components to access and update the same data without passing props through multiple levels.</p>
+
+  <p><strong>Why is it used?</strong></p>
+  <ul>
+    <li>To manage global application state.</li>
+    <li>To avoid prop drilling.</li>
+    <li>To keep state updates predictable.</li>
+    <li>To make state management easier in large applications.</li>
+  </ul>`,
+},
+
         {
           id: "react-redux-flow",
           q: "Explain the Redux data flow.",
@@ -1197,34 +1470,62 @@ function Home() {
 <p>With <code>createAsyncThunk</code>, I set <code>status</code> to <code>"loading"</code> for pending, store the data and set <code>"succeeded"</code> for fulfilled, and save the error and set <code>"failed"</code> for rejected.</p>
 <p>The UI reads this state to display a loader, the result, or an error message.</p>`,
         },
-        {
-          id: "react-reducer-vs-selector",
-          q: "What is the difference between a reducer and a selector?",
-          a: `<p>A reducer calculates the next state in response to an action.</p>
-<p>A selector reads or derives data from the existing state without modifying it.</p>
-<p>For example, a reducer might add a product to a cart, while a selector calculates the total cart price from the stored products.</p>`,
-        },
-        {
-          id: "react-reselect",
-          q: "What is memoized selection, and how does Reselect help?",
-          a: `<p>Memoization means caching a calculation's result and reusing it when its inputs haven't changed.</p>
-<p>Reselect lets you create memoized selectors that recalculate derived data only when their input values change. This is helpful for expensive calculations, such as filtering large lists or calculating cart totals.</p>
-<p>Memoized selectors can also preserve result references, helping avoid unnecessary re-renders when components subscribe to selected data.</p>`,
-        },
-        {
-          id: "react-rtk-vs-zustand",
-          q: "What is the difference between Redux Toolkit and Zustand?",
-          a: `<p>Redux Toolkit provides a structured Redux architecture using actions, reducers, middleware, and a centralized store. Zustand offers a smaller API for creating stores and updating state, generally with less boilerplate.</p>
-<p>Redux Toolkit is a strong choice for applications needing standardized patterns, extensive debugging, and middleware. Zustand is attractive when you want simpler shared state with minimal setup.</p>
-<p>Both support subscriptions and can manage state outside individual components.</p>`,
-        },
-        {
-          id: "react-client-vs-server-state",
-          q: "What is the difference between client state and server state?",
-          a: `<p>Client state is owned and managed by the application, such as theme preferences, modal visibility, form input, and selected tabs.</p>
-<p>Server state originates from a remote source, such as user profiles, product lists, or booking details. It can become stale, needs fetching and synchronization, and may require caching and refetching.</p>
-<p>Redux or Zustand can manage client state, while tools such as TanStack Query are purpose-built for server-state management.</p>`,
-        },
+        
+{
+  id: "redux-core-concepts",
+  q: "What are the main concepts of Redux?",
+  a: `<p>Redux has five main concepts:</p>
+
+  <ol>
+    <li><strong>Store:</strong> A store is a centralized place where the application's global state is stored and managed.</li>
+
+    <li><strong>Action:</strong> An action is an object that describes what happened and may contain data (payload) needed to update the state.</li>
+
+    <li><strong>Dispatch:</strong> Dispatch is a function used to send an action to the Redux store to request a state update.</li>
+
+    <li><strong>Reducer:</strong> A reducer is a function that takes the current state and an action, and returns the updated state.</li>
+
+    <li><strong>Selector:</strong> A selector is a function used to read or retrieve specific data from the Redux store without modifying the state.</li>
+  </ol>`,
+},
+
+        
+{
+  id: "redux-memoized-selectors-reselect",
+  q: "What are memoized selectors and what is Reselect in Redux?",
+  a: `<p><strong>Memoized Selection:</strong> Memoized selection means storing the result of a selector and recalculating it only when its input values change. It helps avoid unnecessary calculations and improves performance.</p>
+
+  <p><strong>Reselect:</strong> Reselect is a library used with Redux to create memoized selectors. It recalculates the result only when the selector's input values change.</p>`,
+},
+
+      
+{
+  id: "redux-toolkit-vs-zustand",
+  q: "What is the difference between Redux Toolkit and Zustand?",
+  a: `<p><strong>Redux Toolkit:</strong> Redux Toolkit is a structured state management solution built on Redux. It provides features like <code>createSlice</code>, middleware, and <code>createAsyncThunk</code>, making it suitable for larger applications with complex state logic.</p>
+
+  <p><strong>Zustand:</strong> Zustand is a lightweight state management library with a simpler API and less boilerplate. It uses hooks to create and access stores without requiring actions, reducers, or providers.</p>
+
+  <p><strong>Key Difference:</strong> Redux Toolkit offers a more structured approach, while Zustand focuses on simplicity and minimal setup.</p>`,
+},
+
+       
+{
+  id: "react-client-vs-server-state",
+  q: "What is the difference between client state and server state in React?",
+  a: `<p><strong>Client State:</strong> Client state is the data managed and stored on the frontend, usually related to UI interactions, such as form inputs, modals, selected tabs, and theme preferences.</p>
+
+  <p><strong>Server State:</strong> Server state is the data that comes from the backend or database, such as user profiles, product lists, and orders. It needs to be fetched, synchronized, and updated with the server.</p>
+
+  <p><strong>Main Difference:</strong></p>
+  <ul>
+    <li><strong>Client State:</strong> Controlled by the frontend.</li>
+    <li><strong>Server State:</strong> Owned and maintained by the backend.</li>
+  </ul>
+
+  <p><strong>Example:</strong> A modal's open/close status is client state, while user profile data fetched from an API is server state.</p>`,
+},
+
         {
           id: "react-tanstack-vs-redux",
           q: "When would you use TanStack Query instead of Redux for API data?",
@@ -1254,18 +1555,35 @@ function Home() {
 </ul>
 <p>I would also consider update frequency, rendering performance, team familiarity, debugging requirements, testing, and maintainability. My goal would be to choose the simplest solution that meets the application's actual needs.</p>`,
         },
-        {
-          id: "react-poor-performance",
-          q: "What are the most common causes of poor performance in React applications?",
-          a: `<p>Common causes include unnecessary re-renders, expensive calculations during rendering, rendering large lists without virtualization, oversized JavaScript bundles, excessive API requests, and inefficient state management.</p>
-<p>I first identify the actual bottleneck using profiling tools instead of applying optimizations blindly.</p>`,
-        },
-        {
-          id: "react-identify-rerenders",
-          q: "How do you identify unnecessary re-renders?",
-          a: `<p>I use React DevTools Profiler to identify which components render frequently and how much time they take.</p>
-<p>I also inspect why components render, check changing props and context values, and use browser performance tools when necessary. A re-render is not automatically a problem; I focus on renders that cause measurable performance issues.</p>`,
-        },
+      
+{
+  id: "react-performance-issues",
+  q: "What are the most common causes of poor performance in React applications?",
+  a: `<p><strong>Common causes of poor performance in React applications:</strong></p>
+  <ol>
+    <li><strong>Unnecessary Re-renders:</strong> Components re-render when they don't need to.</li>
+    <li><strong>Expensive Calculations:</strong> Heavy calculations during rendering can slow down the UI.</li>
+    <li><strong>Large Lists:</strong> Rendering large lists without virtualization affects performance.</li>
+    <li><strong>Large JavaScript Bundles:</strong> Loading unnecessary code increases initial load time.</li>
+    <li><strong>Excessive API Requests:</strong> Making too many API calls can slow down the application.</li>
+    <li><strong>Inefficient State Management:</strong> Poor state management can trigger unnecessary component updates.</li>
+  </ol>`,
+},
+
+       
+{
+  id: "react-identify-unnecessary-rerenders",
+  q: "How can we identify unnecessary re-renders in React?",
+  a: `<p>We can identify unnecessary re-renders using the following methods:</p>
+  <ol>
+    <li><strong>React DevTools Profiler:</strong> Helps track which components re-render and how often.</li>
+    <li><strong>Check Props:</strong> Identify whether props are changing unnecessarily.</li>
+    <li><strong>Check State:</strong> Check whether state updates are triggering unnecessary re-renders.</li>
+    <li><strong>Check Context:</strong> Identify whether context value changes are causing unnecessary component updates.</li>
+    <li><strong>Browser Performance Tools:</strong> Use browser tools to analyze rendering and performance issues.</li>
+  </ol>`,
+},
+
         {
           id: "react-memo",
           q: "What is React.memo, and when should you use it?",
@@ -1335,6 +1653,15 @@ function Home() {
 <p>This allows the dashboard code to be loaded only when needed. Suspense also supports other compatible asynchronous rendering features, but it does not automatically handle every data-fetching approach.</p>`,
         },
         {
+          id: "react-suspense",
+          q: "What is Suspense in React, and how does it work?",
+          a: `<p>Suspense lets React display fallback UI while a child component is waiting for a supported asynchronous operation, such as lazy-loaded component code.</p>
+<pre><code>&lt;Suspense fallback={&lt;p&gt;Loading...&lt;/p&gt;}&gt;
+  &lt;Dashboard /&gt;
+&lt;/Suspense&gt;</code></pre>
+<p>While the required code is loading, React displays the fallback. Once it becomes available, React can render the component. Suspense also supports compatible data-fetching frameworks and React Server Components.</p>`,
+        },
+        {
           id: "react-route-lazy",
           q: "What is route-based lazy loading?",
           a: `<p>Route-based lazy loading loads a page's code when the user navigates to that route instead of including every page in the initial bundle.</p>
@@ -1347,30 +1674,19 @@ function Home() {
 <p>It works especially well with ES modules and bundlers such as Webpack, Rollup, and Vite. Using suitable imports and avoiding unnecessary dependencies can help reduce bundle size.</p>`,
         },
         {
-          id: "react-analyze-bundle",
-          q: "How do you analyze a React application's bundle size?",
-          a: `<p>I inspect the production build using tools such as Webpack Bundle Analyzer, source-map-explorer, or Vite-compatible bundle visualizers.</p>
-<p>These tools help identify large dependencies, duplicated packages, and unexpectedly large chunks. I then consider code splitting, removing unused dependencies, replacing oversized libraries, and checking the production build again to verify the improvement.</p>`,
+          id: "analyze-and-reduce-production-bundle-size",
+          q: "How can we analyze and reduce the production bundle size in React?",
+          a: `<p>We can analyze the production bundle using tools like <strong>Webpack Bundle Analyzer</strong> or <strong>source-map-explorer</strong>. These tools help identify large libraries, duplicate packages, and unnecessary code that increase the bundle size.</p>
+          <p>We can reduce the bundle size using techniques like <strong>code splitting</strong>, <strong>lazy loading</strong>, and removing unused dependencies.</p>`,
         },
         {
           id: "react-profiler",
           q: "What is the React Profiler, and how do you use it?",
-          a: `<p>The React Profiler, available in React DevTools, records component rendering activity and helps identify expensive or frequent renders.</p>
-<p>I reproduce the slow interaction, record it, and inspect which components rendered, their duration, and how often they updated. Then I optimize the actual bottleneck and profile again to confirm the result.</p>`,
+          a: `<p>React Profiler is a tool in React DevTools used to analyze component rendering performance. It helps identify which components re-render, how often they render, and how much time they take.
+
+It helps find performance issues and optimize unnecessary re-renders.</p>`,
         },
-        {
-          id: "react-optimize-search",
-          q: "How would you optimize a search field that filters a large dataset?",
-          a: `<p>I would keep the input responsive, avoid unnecessary filtering, and debounce API requests if the search uses a server.</p>
-<p>For a large local dataset, I might use <code>useMemo</code> for expensive filtering and <code>useDeferredValue</code> to let the result list update at a lower priority. If thousands of results must be displayed, I would also virtualize the list.</p>`,
-        },
-        {
-          id: "react-debounce-throttle",
-          q: "What is the difference between debouncing and throttling?",
-          a: `<p>Debouncing waits until events stop occurring for a specified duration before running an operation. It is useful for search API calls after typing.</p>
-<p>Throttling limits how often an operation can run during continuous events. It is useful for scroll or resize handlers that should run at a controlled frequency.</p>
-<p>For example, a 300 ms debounce runs after typing pauses, while a 300 ms throttle allows execution at most about once per interval during continuous activity.</p>`,
-        },
+        
         {
           id: "react-optimize-child-rerender",
           q: "How do you optimize a component that re-renders whenever its parent updates?",
@@ -1378,18 +1694,16 @@ function Home() {
 <p>I also move unrelated state closer to the components that need it, avoid unnecessary context subscriptions, and use <code>useMemo</code> or <code>useCallback</code> where they provide a measurable benefit.</p>`,
         },
         {
-          id: "react-optimize-table",
+          id: "improve-large-table-dashboard-performance",
           q: "How can you improve the performance of a large table or dashboard?",
-          a: `<p>I would prioritize the most expensive areas:</p>
-<ul>
-<li>Virtualize large tables and long lists.</li>
-<li>Paginate or fetch data incrementally instead of loading everything.</li>
-<li>Memoize expensive calculations and use stable props where beneficial.</li>
-<li>Split large components and isolate frequently changing state.</li>
-<li>Reduce duplicate API requests and use appropriate caching.</li>
-<li>Profile rendering and JavaScript execution to find bottlenecks.</li>
-</ul>
-<p>For dashboards, I would also consider how frequently charts refresh and whether every widget needs to update for every data change.</p>`,
+          a: `<p>We can improve the performance of a large table or dashboard by:</p>
+          <ul>
+            <li>Using <strong>pagination or virtualization</strong> to render only visible rows.</li>
+            <li>Using <strong>React.memo, useMemo, and useCallback</strong> to avoid unnecessary re-renders.</li>
+            <li>Using <strong>lazy loading</strong> to load components only when needed.</li>
+            <li>Optimizing API calls and avoiding unnecessary data fetching.</li>
+            <li>Splitting large components into smaller, reusable components.</li>
+          </ul>`,
         },
         {
           id: "react-optimize-layers",
@@ -1471,38 +1785,8 @@ function handleLogin() {
 <p>I would establish an authentication flow, securely manage session credentials, protect frontend routes, and check permissions before showing restricted features. For browser applications, secure, HttpOnly, Secure, and appropriately configured SameSite cookies are often preferable to storing long-lived session tokens in <code>localStorage</code>.</p>
 <p>The backend must validate credentials and permissions on every protected request.</p>`,
         },
-        {
-          id: "react-fetch-api",
-          q: "How do you fetch data from an API in React?",
-          a: `<p>I can use <code>fetch</code> or Axios inside an effect when the request needs to synchronize with component state, or use a data-fetching library such as TanStack Query.</p>
-<pre><code>useEffect(() =&gt; {
-  async function loadUsers() {
-    const response = await fetch("/api/users");
-
-    if (!response.ok) {
-      throw new Error("Failed to fetch users");
-    }
-
-    const data = await response.json();
-    setUsers(data);
-  }
-
-  loadUsers().catch(console.error);
-}, []);</code></pre>
-<p>In production, I would also manage loading and error states, cancellation, and stale requests. A data-fetching library can handle much of this complexity.</p>`,
-        },
-        {
-          id: "react-request-states",
-          q: "How do you handle loading, success, empty, and error states for an API request?",
-          a: `<p>I explicitly manage the possible outcomes instead of displaying a blank screen while waiting for data.</p>
-<ul>
-<li><strong>Loading:</strong> Show a spinner or skeleton.</li>
-<li><strong>Success:</strong> Display the returned data.</li>
-<li><strong>Empty:</strong> Show a message when the request succeeds but returns no results.</li>
-<li><strong>Error:</strong> Display an appropriate message and, where useful, a retry action.</li>
-</ul>
-<p>Keeping these states separate makes the interface more predictable and easier to debug.</p>`,
-        },
+   
+       
         {
           id: "react-fetch-vs-axios",
           q: "What is the difference between fetch and Axios?",
@@ -1510,13 +1794,7 @@ function handleLogin() {
 <p><code>fetch</code> does not automatically reject when the server returns an HTTP error status such as 404, so you must check <code>response.ok</code>. Axios generally rejects non-2xx responses by default.</p>
 <p>Axios also offers features such as interceptors and convenient request and response transformations. I choose based on project requirements rather than assuming one is always better.</p>`,
         },
-        {
-          id: "react-request-cancellation",
-          q: "How do you handle API request cancellation and race conditions during navigation?",
-          a: `<p>I cancel requests when the associated component or route no longer needs their results, and prevent outdated responses from overwriting newer data.</p>
-<p>With <code>fetch</code>, I use <code>AbortController</code> and pass its signal to the request. When an effect cleans up, I abort the request. Data-fetching libraries can also manage cancellation, caching, and stale results.</p>
-<p>This is particularly useful when a user navigates quickly between pages or changes search filters repeatedly.</p>`,
-        },
+        
         {
           id: "react-pagination-filter-sort",
           q: "How would you implement pagination, filtering, and sorting for server data?",
@@ -1545,15 +1823,7 @@ function handleLogin() {
 </ul>
 <p>I would also provide user-friendly messages and retry options where appropriate, while keeping technical details in logs rather than exposing stack traces to users.</p>`,
         },
-        {
-          id: "react-suspense",
-          q: "What is Suspense in React, and how does it work?",
-          a: `<p>Suspense lets React display fallback UI while a child component is waiting for a supported asynchronous operation, such as lazy-loaded component code.</p>
-<pre><code>&lt;Suspense fallback={&lt;p&gt;Loading...&lt;/p&gt;}&gt;
-  &lt;Dashboard /&gt;
-&lt;/Suspense&gt;</code></pre>
-<p>While the required code is loading, React displays the fallback. Once it becomes available, React can render the component. Suspense also supports compatible data-fetching frameworks and React Server Components.</p>`,
-        },
+       
         {
           id: "react-suspense-lazy-vs-data",
           q: "What is the difference between Suspense for lazy-loaded components and Suspense for data fetching?",
@@ -1634,13 +1904,7 @@ function handleLogin() {
 &lt;/Tabs&gt;</code></pre>
 <p>This pattern creates a flexible API where consumers control the component structure while the parent manages shared behavior.</p>`,
         },
-        {
-          id: "react-controlled-api",
-          q: "What are controlled and uncontrolled component APIs in reusable component design?",
-          a: `<p>A controlled component receives its current value through props, and the parent controls updates through callbacks such as <code>onChange</code>.</p>
-<p>An uncontrolled component manages its own internal state and may expose an initial value through a prop such as <code>defaultValue</code>.</p>
-<p>For reusable components, I choose controlled APIs when the parent needs precise control and uncontrolled APIs when the component should manage its own behavior. Some components support both approaches.</p>`,
-        },
+        
         {
           id: "react-ssr",
           q: "What is server-side rendering (SSR)?",
@@ -1698,13 +1962,7 @@ function handleLogin() {
 <p>Layer-based structure groups files by technical responsibility, such as components, hooks, services, and reducers.</p>
 <p>Feature-based structures often scale better for large applications because related code stays together. Layer-based structures can work well for smaller applications, but developers may need to navigate many folders to modify one feature.</p>`,
         },
-        {
-          id: "react-business-vs-presentation",
-          q: "How do you separate business logic from presentation logic?",
-          a: `<p>I keep UI components responsible for displaying data and handling user interactions, while business logic handles rules and application behavior.</p>
-<p>For example, a checkout component displays products and a payment button, while a custom Hook or service handles checkout validation and payment operations.</p>
-<p>This separation makes the logic easier to test, reuse, and maintain without tying it to a particular UI.</p>`,
-        },
+         
         {
           id: "react-container-presentational",
           q: "What is the container-presentational component pattern?",
@@ -1752,27 +2010,9 @@ function handleLogin() {
 <p>React generally favors composition because it allows flexible reuse without creating deep inheritance hierarchies.</p>
 <p>For example, a reusable <code>Card</code> can accept different content through <code>children</code>, making it useful for user profiles, product details, and notifications.</p>`,
         },
-        {
-          id: "react-design-modal",
-          q: "How would you design a reusable modal, dropdown, or date-picker component?",
-          a: `<p>I would define a clear API, separate internal behavior from styling, and ensure accessibility.</p>
-<p>For a modal, I would support controlled visibility, closing actions, keyboard handling, focus management, and portal rendering when needed. For a dropdown, I would handle keyboard navigation and selection. For a date-picker, I would also consider date formatting, localization, and validation.</p>
-<p>I would test edge cases and use established accessibility patterns rather than implementing complex interactions from scratch unnecessarily.</p>`,
-        },
-        {
-          id: "react-component-library",
-          q: "How do you design a shared component library for multiple teams?",
-          a: `<p>I would establish consistent design tokens, component APIs, accessibility standards, naming conventions, and versioning rules.</p>
-<p>The library should include reusable components, TypeScript definitions, documentation, visual examples, and automated tests. I would also use semantic versioning and a clear release process so changes do not unexpectedly break consuming applications.</p>
-<p>A shared library should make teams more consistent without preventing product-specific flexibility.</p>`,
-        },
-        {
-          id: "react-circular-dependencies",
-          q: "How do you prevent circular dependencies in a large React codebase?",
-          a: `<p>Circular dependencies occur when modules depend on each other directly or indirectly, such as A → B → A.</p>
-<p>I prevent them by defining clear dependency boundaries, keeping shared utilities in independent modules, and avoiding imports from higher-level features into lower-level shared layers.</p>
-<p>Tools such as dependency-cruiser and ESLint import rules can detect dependency cycles during development or CI.</p>`,
-        },
+        
+         
+        
         {
           id: "react-env-config",
           q: "How do you manage environment variables and configuration across development, staging, and production?",
@@ -1822,38 +2062,11 @@ function handleLogin() {
           id: "react-test-props",
           q: "How do you test a component that receives props?",
           a: `<p>I render the component with different props and verify that it displays the expected output.</p>
-<pre><code>render(&lt;Greeting name="Nitin" /&gt;);
 
-expect(
-  screen.getByText("Hello, Nitin")
-).toBeInTheDocument();</code></pre>
 <p>I also test edge cases, such as optional props, different values, and Boolean props, to ensure the component behaves correctly.</p>`,
         },
-        {
-          id: "react-test-interactions",
-          q: "How do you test interactions such as clicks, typing, and form submission?",
-          a: `<p>I simulate realistic user interactions and verify the resulting UI or behavior. React Testing Library recommends <code>userEvent</code> for most interactions.</p>
-<pre><code>const user = userEvent.setup();
-
-render(&lt;LoginForm /&gt;);
-
-await user.type(
-  screen.getByLabelText(/email/i),
-  "test@example.com"
-);
-
-await user.click(
-  screen.getByRole("button", { name: /submit/i })
-);</code></pre>
-<p>Then I assert that the expected validation message, callback, or success state appears.</p>`,
-        },
-        {
-          id: "react-test-api",
-          q: "How do you test components that make API requests?",
-          a: `<p>I mock the API dependency so tests do not depend on a real network or backend.</p>
-<p>I test loading, successful responses, empty results, failures, and cancellation where relevant. Tools such as Mock Service Worker (MSW) can intercept requests and provide realistic responses.</p>
-<p>I focus on what the user sees rather than testing internal implementation details.</p>`,
-        },
+        
+         
         {
           id: "react-test-useeffect-hook",
           q: "How do you test a custom Hook that uses useEffect?",
@@ -1897,15 +2110,7 @@ await user.click(
 </ol>
 <p>After deployment, I would monitor errors and real-user performance to catch issues that testing may not reveal.</p>`,
         },
-        {
-          id: "react-infinite-rerender",
-          q: "A component keeps re-rendering infinitely. How would you identify and fix the cause?",
-          a: `<p>First, I would use React DevTools Profiler and inspect <code>useEffect</code> dependencies and state updates. An infinite loop often occurs when an effect updates state, which changes a dependency and triggers the effect again.</p>
-<pre><code>useEffect(() =&gt; {
-  setCount(count + 1);
-}, [count]); // Infinite update loop</code></pre>
-<p>I would fix the logic based on the actual requirement, remove unnecessary effects, or stabilize dependencies where appropriate. I would also check for state updates during rendering, which can cause repeated renders.</p>`,
-        },
+         
         {
           id: "react-ui-not-updating",
           q: "An API request returns the correct data, but the UI does not update. How would you debug it?",
@@ -1929,557 +2134,7 @@ setUsers(prev =&gt; [...prev, newUser]);</code></pre>
 });</code></pre>
 <p>I would also check whether the child consumes frequently changing context or updates its own state, since <code>React.memo</code> does not prevent those updates.</p>`,
         },
-        {
-          id: "react-search-race",
-          q: "A search page shows stale results when users type quickly and multiple API requests overlap. How would you prevent this issue?",
-          a: `<p>This is a race condition: an older request may finish after a newer request and overwrite its results.</p>
-<p>I would cancel outdated requests using <code>AbortController</code> and clean them up when the search query changes. I could also debounce requests to reduce unnecessary API calls.</p>
-<pre><code>useEffect(() =&gt; {
-  const controller = new AbortController();
-
-  fetch(\`/api/search?q=\${encodeURIComponent(query)}\`, {
-    signal: controller.signal
-  })
-    .then(res =&gt; {
-      if (!res.ok) throw new Error("Search failed");
-      return res.json();
-    })
-    .then(setResults)
-    .catch(error =&gt; {
-      if (error.name !== "AbortError") {
-        console.error(error);
-      }
-    });
-
-  return () =&gt; controller.abort();
-}, [query]);</code></pre>
-<p>Cancellation helps prevent outdated requests from updating the UI, while debouncing reduces request frequency. For more complex applications, I would consider TanStack Query to manage caching and request lifecycles.</p>`,
-        },
-        {
-          id: "react-slow-navigation",
-          q: "Your application becomes slow after navigating between several pages. How would you investigate memory leaks, excessive rendering, and unnecessary network requests?",
-          a: `<p>I would reproduce the issue and profile the application before changing code. I would investigate three areas:</p>
-<ul>
-<li><strong>Memory leaks:</strong> Check for uncleaned timers, event listeners, subscriptions, and requests using browser memory tools and heap snapshots.</li>
-<li><strong>Excessive rendering:</strong> Use React DevTools Profiler to identify expensive components, unnecessary context updates, and repeated renders.</li>
-<li><strong>Network requests:</strong> Use the browser Network panel to identify duplicate requests, repeated fetching, large responses, and missing caching.</li>
-</ul>
-<p>Then I would fix effect cleanup, optimize only the expensive components, and introduce appropriate caching or request deduplication. Finally, I would repeat the same navigation sequence and compare memory usage, render times, and network activity to confirm the improvements.</p>`,
-        },
-        {
-          id: "react-build-data-table",
-          q: "Build a searchable, sortable, and paginated data table using React.",
-          a: `<p><strong>Approach:</strong> Keep the search query, sort configuration, and current page in state. Derive the filtered, sorted, and paginated rows from the original dataset.</p>
-<pre><code>import { useMemo, useState } from "react";
-
-function DataTable({ data }) {
-  const [query, setQuery] = useState("");
-  const [sort, setSort] = useState({
-    key: "name",
-    direction: "asc",
-  });
-  const [page, setPage] = useState(1);
-
-  const pageSize = 5;
-
-  const filtered = useMemo(() =&gt; {
-    const q = query.toLowerCase();
-
-    return data.filter(item =&gt;
-      Object.values(item).some(value =&gt;
-        String(value).toLowerCase().includes(q)
-      )
-    );
-  }, [data, query]);
-
-  const sorted = useMemo(() =&gt; {
-    return [...filtered].sort((a, b) =&gt; {
-      const result = String(a[sort.key]).localeCompare(
-        String(b[sort.key]),
-        undefined,
-        { numeric: true }
-      );
-
-      return sort.direction === "asc" ? result : -result;
-    });
-  }, [filtered, sort]);
-
-  const totalPages = Math.ceil(sorted.length / pageSize);
-  const currentPage = Math.min(page, Math.max(1, totalPages));
-
-  const rows = sorted.slice(
-    (currentPage - 1) * pageSize,
-    currentPage * pageSize
-  );
-
-  function changeSort(key) {
-    setSort(previous =&gt; ({
-      key,
-      direction:
-        previous.key === key &amp;&amp; previous.direction === "asc"
-          ? "desc"
-          : "asc",
-    }));
-    setPage(1);
-  }
-
-  return (
-    &lt;div&gt;
-      &lt;input
-        value={query}
-        placeholder="Search..."
-        onChange={e =&gt; {
-          setQuery(e.target.value);
-          setPage(1);
-        }}
-      /&gt;
-
-      &lt;table&gt;
-        &lt;thead&gt;
-          &lt;tr&gt;
-            {["name", "email", "age"].map(key =&gt; (
-              &lt;th key={key}&gt;
-                &lt;button onClick={() =&gt; changeSort(key)}&gt;
-                  {key} {sort.key === key ? sort.direction : ""}
-                &lt;/button&gt;
-              &lt;/th&gt;
-            ))}
-          &lt;/tr&gt;
-        &lt;/thead&gt;
-
-        &lt;tbody&gt;
-          {rows.map(row =&gt; (
-            &lt;tr key={row.id}&gt;
-              &lt;td&gt;{row.name}&lt;/td&gt;
-              &lt;td&gt;{row.email}&lt;/td&gt;
-              &lt;td&gt;{row.age}&lt;/td&gt;
-            &lt;/tr&gt;
-          ))}
-        &lt;/tbody&gt;
-      &lt;/table&gt;
-
-      {rows.length === 0 &amp;&amp; &lt;p&gt;No matching records.&lt;/p&gt;}
-
-      &lt;button
-        disabled={currentPage &lt;= 1}
-        onClick={() =&gt; setPage(p =&gt; p - 1)}
-      &gt;
-        Previous
-      &lt;/button&gt;
-
-      &lt;span&gt;
-        {" "}Page {currentPage} of {Math.max(1, totalPages)}{" "}
-      &lt;/span&gt;
-
-      &lt;button
-        disabled={currentPage &gt;= totalPages}
-        onClick={() =&gt; setPage(p =&gt; p + 1)}
-      &gt;
-        Next
-      &lt;/button&gt;
-    &lt;/div&gt;
-  );
-}
-
-export default DataTable;</code></pre>
-<p><strong>Interview points:</strong></p>
-<ul>
-<li>Filter first, sort second, paginate last.</li>
-<li>Never mutate the original array when sorting.</li>
-<li>Use stable unique IDs as keys.</li>
-<li>For large datasets, consider server-side pagination and sorting instead of processing everything in the browser.</li>
-</ul>`,
-        },
-        {
-          id: "react-build-modal",
-          q: "Build a reusable modal with keyboard accessibility, backdrop dismissal, and Escape-key handling.",
-          a: `<p><strong>Approach:</strong> Use a portal, close the modal on Escape or backdrop clicks, and manage focus. A production modal should also trap focus and restore focus when closed.</p>
-<pre><code>import { useEffect, useRef } from "react";
-import { createPortal } from "react-dom";
-
-function Modal({ open, onClose, title, children }) {
-  const dialogRef = useRef(null);
-
-  useEffect(() =&gt; {
-    if (!open) return;
-
-    const previousFocus = document.activeElement;
-    const dialog = dialogRef.current;
-
-    dialog?.focus();
-
-    function handleKeyDown(event) {
-      if (event.key === "Escape") onClose();
-    }
-
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () =&gt; {
-      document.removeEventListener("keydown", handleKeyDown);
-      previousFocus?.focus?.();
-    };
-  }, [open, onClose]);
-
-  if (!open) return null;
-
-  return createPortal(
-    &lt;div
-      className="modal-backdrop"
-      onMouseDown={event =&gt; {
-        if (event.target === event.currentTarget) onClose();
-      }}
-    &gt;
-      &lt;section
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modal-title"
-        tabIndex={-1}
-      &gt;
-        &lt;h2 id="modal-title"&gt;{title}&lt;/h2&gt;
-
-        {children}
-
-        &lt;button onClick={onClose}&gt;Close&lt;/button&gt;
-      &lt;/section&gt;
-    &lt;/div&gt;,
-    document.body
-  );
-}</code></pre>
-<p><strong>Important production improvements:</strong></p>
-<ul>
-<li>Implement focus trapping so Tab stays inside the open modal.</li>
-<li>Ensure <code>onClose</code> has a stable reference if needed to avoid unnecessary effect reruns.</li>
-<li>Support nested modals, scroll locking, and screen-reader behavior where required.</li>
-<li>Consider native <code>&lt;dialog&gt;</code> or a well-tested accessible dialog library.</li>
-</ul>`,
-        },
-        {
-          id: "react-build-multistep-form",
-          q: "Build a multi-step form with validation, previous/next navigation, and persistent values.",
-          a: `<p><strong>Approach:</strong> Keep all form values in one state object at the parent level. Render the active step conditionally and validate the current step before moving forward.</p>
-<pre><code>import { useState } from "react";
-
-const initialValues = {
-  name: "",
-  email: "",
-  password: "",
-};
-
-function MultiStepForm() {
-  const [step, setStep] = useState(0);
-  const [values, setValues] = useState(initialValues);
-  const [error, setError] = useState("");
-
-  const fields = [
-    ["name"],
-    ["email"],
-    ["password"],
-  ];
-
-  function updateField(event) {
-    setValues(previous =&gt; ({
-      ...previous,
-      [event.target.name]: event.target.value,
-    }));
-  }
-
-  function next() {
-    const missing = fields[step].some(
-      field =&gt; !values[field].trim()
-    );
-
-    if (missing) {
-      setError("Please complete the required field.");
-      return;
-    }
-
-    if (
-      step === 1 &amp;&amp;
-      !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(values.email)
-    ) {
-      setError("Enter a valid email address.");
-      return;
-    }
-
-    setError("");
-    setStep(current =&gt; Math.min(current + 1, 2));
-  }
-
-  function submit(event) {
-    event.preventDefault();
-
-    if (!values.password.trim()) {
-      setError("Password is required.");
-      return;
-    }
-
-    setError("");
-    // Submit values to your API here.
-  }
-
-  return (
-    &lt;form onSubmit={submit}&gt;
-      {step === 0 &amp;&amp; (
-        &lt;label&gt;
-          Name
-          &lt;input
-            name="name"
-            value={values.name}
-            onChange={updateField}
-          /&gt;
-        &lt;/label&gt;
-      )}
-
-      {step === 1 &amp;&amp; (
-        &lt;label&gt;
-          Email
-          &lt;input
-            name="email"
-            type="email"
-            value={values.email}
-            onChange={updateField}
-          /&gt;
-        &lt;/label&gt;
-      )}
-
-      {step === 2 &amp;&amp; (
-        &lt;label&gt;
-          Password
-          &lt;input
-            name="password"
-            type="password"
-            value={values.password}
-            onChange={updateField}
-          /&gt;
-        &lt;/label&gt;
-      )}
-
-      {error &amp;&amp; &lt;p role="alert"&gt;{error}&lt;/p&gt;}
-
-      {step &gt; 0 &amp;&amp; (
-        &lt;button
-          type="button"
-          onClick={() =&gt; {
-            setError("");
-            setStep(current =&gt; current - 1);
-          }}
-        &gt;
-          Previous
-        &lt;/button&gt;
-      )}
-
-      {step &lt; 2 ? (
-        &lt;button type="button" onClick={next}&gt;
-          Next
-        &lt;/button&gt;
-      ) : (
-        &lt;button type="submit"&gt;Submit&lt;/button&gt;
-      )}
-    &lt;/form&gt;
-  );
-}</code></pre>
-<p><strong>Interview points:</strong></p>
-<ul>
-<li>Store values above the step components so values survive navigation.</li>
-<li>Validate each step before proceeding, and validate everything again on submission.</li>
-<li>For production, add server-side validation, submission/loading states, accessible error messages, and protection against duplicate submissions.</li>
-<li>Never store passwords in browser persistence such as <code>localStorage</code>.</li>
-</ul>`,
-        },
-        {
-          id: "react-build-autocomplete",
-          q: "Build an autocomplete search with API integration, debouncing, loading states, error handling, and request cancellation.",
-          a: `<p><strong>Approach:</strong> Keep the input responsive, wait until the user pauses typing, cancel outdated requests, and handle loading, error, and empty states.</p>
-<pre><code>import { useEffect, useState } from "react";
-
-function Autocomplete() {
-  const [query, setQuery] = useState("");
-  const [results, setResults] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-
-  useEffect(() =&gt; {
-    const term = query.trim();
-
-    if (!term) {
-      setResults([]);
-      setLoading(false);
-      setError("");
-      return;
-    }
-
-    const controller = new AbortController();
-
-    const timer = setTimeout(async () =&gt; {
-      setLoading(true);
-      setError("");
-
-      try {
-        const response = await fetch(
-          \`/api/search?q=\${encodeURIComponent(term)}\`,
-          { signal: controller.signal }
-        );
-
-        if (!response.ok) {
-          throw new Error("Search request failed");
-        }
-
-        const data = await response.json();
-
-        if (!controller.signal.aborted) {
-          setResults(data);
-        }
-      } catch (err) {
-        if (err.name !== "AbortError") {
-          setError("Unable to load results.");
-          setResults([]);
-        }
-      } finally {
-        if (!controller.signal.aborted) {
-          setLoading(false);
-        }
-      }
-    }, 300);
-
-    return () =&gt; {
-      clearTimeout(timer);
-      controller.abort();
-    };
-  }, [query]);
-
-  return (
-    &lt;div&gt;
-      &lt;label htmlFor="search"&gt;Search users&lt;/label&gt;
-
-      &lt;input
-        id="search"
-        value={query}
-        onChange={event =&gt; setQuery(event.target.value)}
-        role="combobox"
-        aria-expanded={results.length &gt; 0}
-        aria-controls="search-results"
-        aria-autocomplete="list"
-      /&gt;
-
-      {loading &amp;&amp; &lt;p&gt;Searching...&lt;/p&gt;}
-      {error &amp;&amp; &lt;p role="alert"&gt;{error}&lt;/p&gt;}
-
-      {!loading &amp;&amp; !error &amp;&amp; query.trim() &amp;&amp;
-        results.length === 0 &amp;&amp; &lt;p&gt;No results found.&lt;/p&gt;}
-
-      &lt;ul id="search-results" role="listbox"&gt;
-        {results.map(item =&gt; (
-          &lt;li key={item.id} role="option"&gt;
-            {item.name}
-          &lt;/li&gt;
-        ))}
-      &lt;/ul&gt;
-    &lt;/div&gt;
-  );
-}</code></pre>
-<p><strong>Interview points:</strong></p>
-<ul>
-<li>Debouncing reduces the number of requests.</li>
-<li><code>AbortController</code> cancels outdated requests when the query changes.</li>
-<li>Check <code>response.ok</code>; <code>fetch</code> does not reject automatically for HTTP 4xx or 5xx responses.</li>
-<li>A production autocomplete also needs keyboard navigation, active-option management, selection behavior, and appropriate ARIA attributes.</li>
-</ul>`,
-        },
-        {
-          id: "react-build-dashboard",
-          q: "Build a production-style dashboard with authentication, protected routes, reusable components, global state, API caching, error handling, and performance optimization.",
-          a: `<p>This is a system-design and implementation assignment, so I would explain the architecture first rather than putting the entire dashboard into one component.</p>
-<p><strong>Suggested architecture</strong></p>
-<pre><code>src/
-├── app/
-│   ├── App.jsx
-│   ├── router.jsx
-│   └── providers.jsx
-├── features/
-│   ├── auth/
-│   ├── dashboard/
-│   ├── users/
-│   └── reports/
-├── components/
-│   ├── ui/
-│   ├── layout/
-│   └── feedback/
-├── services/
-│   └── apiClient.js
-└── store/
-    └── index.js</code></pre>
-<p><strong>Technology choices</strong></p>
-<table>
-<thead>
-<tr><th>Requirement</th><th>Solution</th></tr>
-</thead>
-<tbody>
-<tr><td>Routing</td><td>React Router</td></tr>
-<tr><td>Authentication</td><td>Secure session or token-based flow</td></tr>
-<tr><td>Global client state</td><td>Redux Toolkit or Zustand</td></tr>
-<tr><td>API caching</td><td>TanStack Query or RTK Query</td></tr>
-<tr><td>Reusable UI</td><td>Shared buttons, tables, cards, modals</td></tr>
-<tr><td>Error handling</td><td>Error Boundaries plus API error handling</td></tr>
-<tr><td>Performance</td><td>Lazy routes, memoization when useful, list virtualization</td></tr>
-<tr><td>Testing</td><td>React Testing Library and E2E tests</td></tr>
-</tbody>
-</table>
-<p><strong>Example protected route</strong></p>
-<pre><code>import { Navigate, Outlet } from "react-router-dom";
-
-function ProtectedRoute({ user, loading }) {
-  if (loading) return &lt;p&gt;Checking session...&lt;/p&gt;;
-
-  if (!user) {
-    return &lt;Navigate to="/login" replace /&gt;;
-  }
-
-  return &lt;Outlet /&gt;;
-}</code></pre>
-<p>The <code>user</code> and <code>loading</code> values should come from the application's authentication/session logic. Authorization checks should also be enforced by the backend.</p>
-<p><strong>Example API caching</strong></p>
-<pre><code>import { useQuery } from "@tanstack/react-query";
-
-function DashboardStats() {
-  const { data, isPending, isError, refetch } = useQuery({
-    queryKey: ["dashboard-stats"],
-    queryFn: async () =&gt; {
-      const response = await fetch("/api/dashboard/stats");
-
-      if (!response.ok) {
-        throw new Error("Unable to load dashboard");
-      }
-
-      return response.json();
-    },
-    staleTime: 60_000,
-  });
-
-  if (isPending) return &lt;p&gt;Loading dashboard...&lt;/p&gt;;
-
-  if (isError) {
-    return (
-      &lt;button onClick={() =&gt; refetch()}&gt;
-        Retry loading dashboard
-      &lt;/button&gt;
-    );
-  }
-
-  return &lt;StatsCards data={data} /&gt;;
-}</code></pre>
-<p><strong>What makes it production-ready?</strong></p>
-<ul>
-<li>Authentication and backend authorization are correctly enforced.</li>
-<li>API requests handle loading, errors, retries where appropriate, and caching.</li>
-<li>Routes and heavy features are lazy-loaded where beneficial.</li>
-<li>Forms and interactive controls are accessible.</li>
-<li>Tests cover authentication, error states, and critical workflows.</li>
-<li>Monitoring, environment configuration, and deployment rollback are planned.</li>
-<li>Performance is measured before and after optimization.</li>
-</ul>
-<p>The key interview takeaway is that a production dashboard is not just a collection of screens. It is a set of clearly separated responsibilities, predictable state flows, secure API interactions, and measurable performance.</p>`,
-        },
+        
       ],
     },
   ],

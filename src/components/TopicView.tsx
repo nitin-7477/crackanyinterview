@@ -101,23 +101,22 @@ export function TopicView({ topicId, dayParam }: { topicId: string; dayParam?: s
   const focusParam = searchParams.get("focus") || "";
   const quizParam = searchParams.get("quiz") === "true";
 
-  const { account, logout } = useAuth();
-  const { state, dispatch } = useStudy();
+  const { account, ready, logout } = useAuth();
+  const { state, dispatch, ready: studyReady } = useStudy();
   const [activeId, setActiveId] = useState(focusParam);
   const [quizIndex, setQuizIndex] = useState(0);
   const [editor, setEditor] = useState<any>(null);
 
   useEffect(() => {
-    if (!account) {
-      router.replace("/login");
-    }
-  }, [account, router]);
+    if (!ready || account) return;
+    router.replace("/login");
+  }, [account, ready, router]);
 
   const jsDay = topicId === PLAN_TOPIC ? resolvedJsDay(state.plan, dayParam) : 1;
   const readDay = READ_PLANS[topicId] ? resolvedReadDay(topicId, state.readPlans[topicId], dayParam) : 1;
 
   useEffect(() => {
-    if (!topic) return;
+    if (!studyReady || !topic) return;
     if (topicId === PLAN_TOPIC && String(jsDay) !== String(dayParam || "")) {
       router.replace(`/javascript/day/${jsDay}`);
     }
@@ -126,7 +125,7 @@ export function TopicView({ topicId, dayParam }: { topicId: string; dayParam?: s
     }
     if (topicId === PLAN_TOPIC) dispatch({ type: "select-js-day", day: jsDay });
     if (READ_PLANS[topicId]) dispatch({ type: "select-read-day", topicId, day: readDay });
-  }, [topic, topicId, dayParam, jsDay, readDay, router, dispatch]);
+  }, [studyReady, topic, topicId, dayParam, jsDay, readDay, router, dispatch]);
 
   const jsQuestions = useMemo(() => planQuestionList(), []);
   const today = topicId === PLAN_TOPIC
@@ -148,19 +147,19 @@ export function TopicView({ topicId, dayParam }: { topicId: string; dayParam?: s
   }, [focusParam]);
 
   useEffect(() => {
-    if (topicId !== "strings" && topicId !== "output") return;
+    if (!studyReady || (topicId !== "strings" && topicId !== "output")) return;
     const current = today.find((item: any) => item.id === activeId);
     if (!current) return;
     dispatch({ type: "visit", topicId, id: current.id, title: current.q, detail: topic?.title });
-  }, [topicId, activeId, today, dispatch, topic]);
+  }, [studyReady, topicId, activeId, today, dispatch, topic]);
 
   useEffect(() => {
-    if (topicId !== PLAN_TOPIC || !quizParam) return;
+    if (!studyReady || topicId !== PLAN_TOPIC || !quizParam) return;
     const read = new Set(state.plan.read[jsDay] || []);
     if (!today.length || !today.every((item: any) => read.has(item.id))) return;
     if (state.plan.activeQuiz?.day === jsDay) return;
     dispatch({ type: "start-quiz", day: jsDay });
-  }, [topicId, quizParam, today, jsDay, state.plan, dispatch]);
+  }, [studyReady, topicId, quizParam, today, jsDay, state.plan, dispatch]);
 
   if (!topic) {
     router.replace("/dashboard");

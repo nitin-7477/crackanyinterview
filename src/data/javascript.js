@@ -265,11 +265,7 @@ console.log(gen.next());
   }
 })();</code></pre>`,
         },
-        {
-          id: "js-threaded-async",
-          q: "Is JavaScript single-threaded or multi-threaded, and is it sync or async?",
-          a: `<p>JavaScript is single-threaded, meaning it has one main call stack where JavaScript code is executed. It is synchronous by default, so code normally runs one statement at a time. However, JavaScript can handle asynchronous operations using the runtime environment, event loop, callbacks, and Promises, which allows tasks like API calls and timers to run without blocking the main thread.</p>`,
-        },
+       
         {
           id: "js-variable",
           q: "What is a variable in JavaScript?",
@@ -501,9 +497,11 @@ higherOrder(firstOrderFunc);</code></pre>
         {
           id: "js-unary",
           q: "What is a unary function?",
-          a: `<p>A unary function is a function that accepts exactly one argument (input). It performs an operation using that single input.</p>
+          a: `<p>A unary function is a function that accepts exactly one argument (input).
+           It performs an operation using that single input.</p>
 <p>Let us take an example of a unary function:</p>
-<pre><code>const unaryFunction = (a) => console.log(a + 10); // This will add 10 to the input and log the result
+<pre><code>const unaryFunction = (a) => console.log(a + 10); // This will add 10 to the input
+//  and log the result
 unaryFunction(5); // Output: 15</code></pre>`,
         },
         {
@@ -606,7 +604,7 @@ console.log(message); // Error: message is not defined</code></pre>`,
         {
           id: "js-template",
           q: "What are template literals?",
-          a: `<p>Template literals use backticks and allow interpolation: <code>\`Hello, \${name}\`</code>. They also support multi-line strings.</p>`,
+          a: `<p>Template literals are a feature introduced in ES6 that allows us to create strings using backticks instead of single or double quotes.. They also support multi-line strings.</p>`,
         },
         {
           id: "js-destructuring",
@@ -951,25 +949,7 @@ console.log(Object.keys(user));
 Object.values()  → values
 Object.entries() → key-value pairs</code></pre>`,
         },
-        {
-          id: "js-object-keys-values-entries",
-          q: "What is the difference between Object.keys(), Object.values(), and Object.entries()?",
-          a: `<p>All three methods are used to extract information from an object. <code>Object.keys()</code> returns the keys, <code>Object.values()</code> returns the values, and <code>Object.entries()</code> returns the key-value pairs as arrays.</p>
-<pre><code>const user = {
-  name: "Nitin",
-  age: 25,
-  city: "Delhi"
-};
-
-console.log(Object.keys(user));
-// ["name", "age", "city"]
-
-console.log(Object.values(user));
-// ["Nitin", 25, "Delhi"]
-
-console.log(Object.entries(user));
-// [["name", "Nitin"], ["age", 25], ["city", "Delhi"]]</code></pre>`,
-        },
+       
         {
           id: "js-object-assign",
           q: "What is Object.assign()?",
@@ -1286,14 +1266,18 @@ isNaN("10abc");  // true</code></pre>`,
           a: `<p>The main difference is that <code>isNaN()</code> performs type conversion before checking, while <code>Number.isNaN()</code> checks strictly whether the value is actually the <code>NaN</code> value.</p>
 <pre><code>console.log(isNaN("Hello"));        // true
 console.log(Number.isNaN("Hello")); // false</code></pre>
-<p>Why?</p>
-<pre><code>isNaN("Hello")
-→ converts "Hello" to NaN
-→ true
-
-Number.isNaN("Hello")
-→ "Hello" is a string, not NaN
-→ false</code></pre>`,
+<p>More examples</p>
+<pre><code>Number.isNaN(NaN);             // true
+Number.isNaN(0 / 0);           // true
+Number.isNaN(Number("hello")); // true
+Number.isNaN(Math.sqrt(-1));   // true
+Number.isNaN(undefined + 1);   // true
+Number.isNaN(parseInt("abc")); // true
+Number.isNaN("NaN");     // false
+Number.isNaN("hello");   // false
+Number.isNaN(undefined); // false
+Number.isNaN(null);      // false
+Number.isNaN(Infinity);  // false  </code></pre>`,
         },
         {
           id: "js-isfinite",
@@ -1315,14 +1299,20 @@ console.log(isFinite("Hello"));  // false</code></pre>
           a: `<p>The main difference is that <code>isFinite()</code> performs type conversion before checking, while <code>Number.isFinite()</code> does not. <code>Number.isFinite()</code> returns <code>true</code> only when the value is actually a finite number.</p>
 <pre><code>console.log(isFinite("100"));        // true
 console.log(Number.isFinite("100")); // false</code></pre>
-<p>Why?</p>
-<pre><code>isFinite("100")
-→ converts "100" to 100
-→ true
-
-Number.isFinite("100")
-→ "100" is a string
-→ false</code></pre>`,
+<p>More examples</p>
+<pre><code>Number.isFinite(10);       // true
+Number.isFinite(-10);      // true
+Number.isFinite(0);        // true
+Number.isFinite(10.5);     // true
+Number.isFinite(100 / 2);  // true
+Number.isFinite(NaN);       // false
+Number.isFinite(Infinity);  // false
+Number.isFinite(-Infinity); // false
+Number.isFinite(10 / 0);    // false
+Number.isFinite("10");      // false
+Number.isFinite(null);      // false
+Number.isFinite(undefined); // false
+Number.isFinite(true);      // false </code></pre>`,
         },
         {
           id: "js-parseint-vs-number",
@@ -1697,23 +1687,7 @@ x = 10; // ❌ ReferenceError</code></pre>
 <li>Changing some <code>this</code> behavior in regular functions</li>
 </ul>`,
         },
-        {
-          id: "js-undeclared-vs-undefined",
-          q: "What is the difference between an undeclared and an undefined variable?",
-          a: `<p>An undeclared variable is a variable that has never been declared, while an undefined variable is a declared variable that currently has the value <code>undefined</code>.</p>
-<p><strong>1. Undeclared Variable</strong></p>
-<p>A variable that was never declared using <code>let</code>, <code>const</code>, or <code>var</code>.</p>
-<pre><code>console.log(age);
-// ❌ ReferenceError: age is not defined</code></pre>
-<p>Here, <code>age</code> doesn't exist because it was never declared.</p>
-<p><strong>2. Undefined Variable</strong></p>
-<p>A variable that has been declared, but no value has been assigned to it.</p>
-<pre><code>let age;
-
-console.log(age);
-// undefined</code></pre>
-<p>The variable exists, but its value is <code>undefined</code>.</p>`,
-        },
+        
         {
           id: "js-strict-mode-changes",
           q: "What changes when Strict Mode is enabled?",

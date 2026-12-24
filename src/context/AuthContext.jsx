@@ -1,13 +1,20 @@
 "use client";
 
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { clearSession, hashPassword, loadAccounts, loadSession, nameFromEmail, saveAccounts, saveSession } from "../lib/auth.js";
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [session, setSession] = useState(() => loadSession());
-  const [accounts, setAccounts] = useState(() => loadAccounts());
+  const [session, setSession] = useState(null);
+  const [accounts, setAccounts] = useState([]);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    setSession(loadSession());
+    setAccounts(loadAccounts());
+    setReady(true);
+  }, []);
 
   const account = accounts.find((item) => item.email === session?.email) || null;
 
@@ -72,8 +79,8 @@ export function AuthProvider({ children }) {
       setSession(null);
     }
 
-    return { account, signup, login, resetPassword, rename, logout };
-  }, [account, accounts]);
+    return { account, ready, signup, login, resetPassword, rename, logout };
+  }, [account, accounts, ready]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

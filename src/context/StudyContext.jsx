@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useReducer } from "react";
+import { createContext, useContext, useEffect, useMemo, useReducer, useState } from "react";
 import { buildQuizItems, emptyPlan, quizMatchesBank, QUIZ_BANK_VERSION } from "../js/plan.js";
 import {
   ACTIVITY_KEY,
@@ -42,7 +42,22 @@ function loadReadPlan(key) {
   return { selectedDay: stored.selectedDay || 1, read: stored.read || {} };
 }
 
-function initialState() {
+function emptyState() {
+  return {
+    notes: [],
+    plan: emptyPlan(),
+    readPlans: {
+      react: { selectedDay: 1, read: {} },
+      "react-native": { selectedDay: 1, read: {} },
+    },
+    visits: {},
+    activity: [],
+    bookmarks: [],
+    goal: "Land your dream job",
+  };
+}
+
+function loadStoredState() {
   return {
     notes: loadJson(NOTES_KEY, []),
     plan: loadJsPlan(),
@@ -53,7 +68,7 @@ function initialState() {
     visits: loadJson(VISIT_KEY, {}),
     activity: loadJson(ACTIVITY_KEY, []),
     bookmarks: loadJson(BOOKMARK_KEY, []),
-    goal: (typeof window !== "undefined" ? localStorage.getItem(GOAL_KEY) : null) || "Land your dream job",
+    goal: localStorage.getItem(GOAL_KEY) || "Land your dream job",
   };
 }
 
@@ -100,6 +115,8 @@ function settle(plan, quiz) {
 
 function reducer(state, action) {
   switch (action.type) {
+    case "hydrate":
+      return action.state;
     case "select-js-day":
       return {
         ...state,
@@ -224,9 +241,16 @@ function reducer(state, action) {
 }
 
 export function StudyProvider({ children }) {
-  const [state, dispatch] = useReducer(reducer, null, initialState);
+  const [state, dispatch] = useReducer(reducer, null, emptyState);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    dispatch({ type: "hydrate", state: loadStoredState() });
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
     localStorage.setItem(NOTES_KEY, JSON.stringify(state.notes));
     localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(state.plan));
     localStorage.setItem(READ_PLANS.react.key, JSON.stringify(state.readPlans.react));
@@ -235,9 +259,9 @@ export function StudyProvider({ children }) {
     localStorage.setItem(ACTIVITY_KEY, JSON.stringify(state.activity));
     localStorage.setItem(BOOKMARK_KEY, JSON.stringify(state.bookmarks));
     localStorage.setItem(GOAL_KEY, state.goal);
-  }, [state]);
+  }, [state, ready]);
 
-  const value = useMemo(() => ({ state, dispatch }), [state]);
+  const value = useMemo(() => ({ state, dispatch, ready }), [state, ready]);
   return <StudyContext.Provider value={value}>{children}</StudyContext.Provider>;
 }
 

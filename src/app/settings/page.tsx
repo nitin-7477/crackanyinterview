@@ -7,16 +7,15 @@ import { useStudy } from "@/context/StudyContext.jsx";
 import { HomeLayout } from "@/components/HomeLayout";
 
 export default function SettingsPage() {
-  const { account, rename } = useAuth();
+  const { account, ready, rename } = useAuth();
   const { state, dispatch } = useStudy();
   const router = useRouter();
   const [note, setNote] = useState("");
 
   useEffect(() => {
-    if (!account) {
-      router.replace("/login");
-    }
-  }, [account, router]);
+    if (!ready || account) return;
+    router.replace("/login");
+  }, [account, ready, router]);
 
   if (!account) return null;
 

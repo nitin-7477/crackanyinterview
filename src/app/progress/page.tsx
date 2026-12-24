@@ -21,15 +21,14 @@ import {
 } from "@/lib/catalog.js";
 
 export default function ProgressPage() {
-  const { account } = useAuth();
+  const { account, ready } = useAuth();
   const { state } = useStudy();
   const router = useRouter();
 
   useEffect(() => {
-    if (!account) {
-      router.replace("/login");
-    }
-  }, [account, router]);
+    if (!ready || account) return;
+    router.replace("/login");
+  }, [account, ready, router]);
 
   if (!account) return null;
 
